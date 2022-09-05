@@ -112,7 +112,7 @@ sudo apt install -y nvidia-cuda nvidia-cudann8
 
 Unfortunately we must build PyTorch from source code, so that it can be built against CUDA 10.2 and Python 3.8. 
 This will take a while, but will produce a ‘wheel’ file which we can re-use on later installations. 
-Since I’ve already done this build process, you can just use the wheel file - but it’s good to know how to re-build it in the future, if needed!
+Since we’ve already done this build process in the past, you can just use the wheel file - but it’s good to know how to re-build it in the future, if needed!
 
 ### Install PyTorch from pre-built binary wheel
 ```bash
