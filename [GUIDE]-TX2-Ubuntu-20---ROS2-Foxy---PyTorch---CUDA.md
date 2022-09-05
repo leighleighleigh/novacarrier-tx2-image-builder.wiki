@@ -123,7 +123,7 @@ sudo apt install -y python3-pip python3-venv
 pip3 install -U pip
 
 # Install torch v1.10.0
-wget -O torch-1.10.0-cp38-cp38-linux_aarch64.whl <URL HERE>
+wget -O torch-1.10.0-cp38-cp38-linux_aarch64.whl https://github.com/leighleighleigh/novacarrier-tx2-image-builder/releases/download/u20-beta/torch-1.10.0-cp38-cp38-linux_aarch64.whl
 python3 -m pip install torch-1.10.0-cp38-cp38-linux_aarch64.whl
 python3 -m pip install torchvision==0.11.1
 ```
