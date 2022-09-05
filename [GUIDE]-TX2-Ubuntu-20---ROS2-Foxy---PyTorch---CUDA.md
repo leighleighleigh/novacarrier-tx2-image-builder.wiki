@@ -115,7 +115,6 @@ This will take a while, but will produce a ‘wheel’ file which we can re-use 
 Since I’ve already done this build process, you can just use the wheel file - but it’s good to know how to re-build it in the future, if needed!
 
 ### Install PyTorch from pre-built binary wheel
-`
 ```bash
 # Probably good to install these libraries, just in case
 sudo apt install -y libopenblas-dev libatlas-base-dev liblapack-dev libopenmpi-dev cmake
