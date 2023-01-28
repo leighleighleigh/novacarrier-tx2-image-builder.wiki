@@ -4,6 +4,7 @@
  - https://github.com/IntelRealSense/librealsense/issues/8546#issuecomment-800822718
  - https://forums.developer.nvidia.com/t/ros-realsense-d435-on-jetson-tx2-only-15fps-fhd-availlable/62420
  - https://github.com/IntelRealSense/librealsense/issues/4971
+ - [Librealsense Nuclino page](https://app.nuclino.com/Nova-Rover-Team/Software/Librealsense-98c03de8-e4ba-47c4-83f0-a00614fa84b8)
 
 # Options
  - Build librealsense2 in a way that avoids the required kernel patches. This boils down to using `-DFORCE_RSUSB_BACKEND=true -DBUILD_WITH_CUDA=true`
