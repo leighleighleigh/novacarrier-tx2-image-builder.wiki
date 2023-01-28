@@ -24,7 +24,7 @@ sudo udevadm control --reload-rules && udevadm trigger
 
 # Setup cmake
 mkdir build && cd build  
-cmake .. -DBUILD_EXAMPLES=false -DCMAKE_BUILD_TYPE=release -DFORCE_RSUSB_BACKEND=true -DBUILD_WITH_CUDA=true -DENFORCE_METADATA=false -DBUILD_WITH_TM2=true -DBUILD_PYTHON_BINDINGS=true
+cmake .. -DBUILD_EXAMPLES=false -DCMAKE_BUILD_TYPE=release -DFORCE_RSUSB_BACKEND=true -DBUILD_WITH_CUDA=true -DENFORCE_METADATA=false -DBUILD_WITH_TM2=true -DBUILD_PYTHON_BINDINGS=true -DCMAKE_CUDA_ARCHITECTURES=native
 
 # Remove old lib, clean, re-compile, and install
 sudo make uninstall
