@@ -22,7 +22,7 @@ git clone https://github.com/IntelRealSense/librealsense
 sudo cp config/99-realsense-libusb.rules /etc/udev/rules.d/
 sudo udevadm control --reload-rules && udevadm trigger
 
-./scripts/setup_udev_rules.sh  
+# Setup cmake
 mkdir build && cd build  
 cmake .. -DBUILD_EXAMPLES=true -DCMAKE_BUILD_TYPE=release -DFORCE_RSUSB_BACKEND=true -DBUILD_WITH_CUDA=true && make -j$(($(nproc)-1)) && 
 
