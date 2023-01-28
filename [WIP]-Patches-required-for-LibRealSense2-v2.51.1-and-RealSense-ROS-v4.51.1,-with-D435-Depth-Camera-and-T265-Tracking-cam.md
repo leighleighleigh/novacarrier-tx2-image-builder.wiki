@@ -16,6 +16,8 @@ sudo apt-get install git libssl-dev libusb-1.0-0-dev pkg-config libgtk-3-dev
 sudo apt-get install libglfw3-dev libgl1-mesa-dev libglu1-mesa-dev 
 
 # Clone realsense2 source code
+git clone https://github.com/IntelRealSense/librealsense
+
 # Setup UDEV rules
 sudo cp config/99-realsense-libusb.rules /etc/udev/rules.d/
 sudo udevadm control --reload-rules && udevadm trigger
