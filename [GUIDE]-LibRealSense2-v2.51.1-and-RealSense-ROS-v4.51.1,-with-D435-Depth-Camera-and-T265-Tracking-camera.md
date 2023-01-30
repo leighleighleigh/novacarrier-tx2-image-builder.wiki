@@ -2,7 +2,7 @@ Due to some bugs with the `uvcvideo` driver included in the `4.9.253-tegra` kern
 
 ### Relevant Links
  - [Official Intel support page that outlines the issue](https://dev.intelrealsense.com/docs/nvidia-jetson-tx2-installation)
- - [Nova Rover LibRealSense Nuclino]https://app.nuclino.com/Nova-Rover-Team/Software/Librealsense-98c03de8-e4ba-47c4-83f0-a00614fa84b8)
+ - [Nova Rover LibRealSense Nuclino](https://app.nuclino.com/Nova-Rover-Team/Software/Librealsense-98c03de8-e4ba-47c4-83f0-a00614fa84b8)
  - https://github.com/IntelRealSense/realsense-ros/issues/2025
  - https://github.com/IntelRealSense/librealsense/issues/8546#issuecomment-800822718
  - https://forums.developer.nvidia.com/t/ros-realsense-d435-on-jetson-tx2-only-15fps-fhd-availlable/62420
@@ -14,7 +14,8 @@ Due to some bugs with the `uvcvideo` driver included in the `4.9.253-tegra` kern
  - **[!!! ALTERNATIVELY APPLY THE PRE-PATCHED KERNEL MODULES FROM HERE !!!](https://github.com/leighleighleigh/librealsense/releases/tag/v0.0.1)**
 
 # Build from source steps (Jetson TX2 Ubuntu 20)
-These steps should ideally be performed on the Jetson TX2 itself - although it can also be done in a `chroot` environment on another machine, if needed. See [this wiki page](https://github.com/leighleighleigh/novacarrier-tx2-image-builder/wiki/%5BTIPS%5D-Use-%60chroot%60-to-modify-the-system-image) for some pointers on how to do that.
+These steps should ideally be performed on the Jetson TX2 itself - although it can also be done in a `chroot` environment on another machine, if needed. <br>
+See [this wiki page](https://github.com/leighleighleigh/novacarrier-tx2-image-builder/wiki/%5BTIPS%5D-Use-%60chroot%60-to-modify-the-system-image) for some examples on using `chroot`.
 
 ```bash
 # (SSH into Jetson first)
