@@ -9,7 +9,7 @@
 # Options
  - Build librealsense2 in a way that avoids the required kernel patches. This boils down to using `-DFORCE_RSUSB_BACKEND=true -DBUILD_WITH_CUDA=true`. **This doesn't seem to work.**
  - OR [Apply these patches](https://github.com/IntelRealSense/librealsense/blob/master/scripts/patch-realsense-ubuntu-L4T.sh) when compiling the tegra kernel (see below)
- - [!!! ALTERNATIVELY APPLY THE PRE-PATCHED KERNEL MODULES FROM HERE !!!](https://github.com/leighleighleigh/librealsense/releases/tag/v0.0.1)
+ - **[!!! ALTERNATIVELY APPLY THE PRE-PATCHED KERNEL MODULES FROM HERE !!!](https://github.com/leighleighleigh/librealsense/releases/tag/v0.0.1)**
 
 # Build from source steps (Jetson TX2 Ubuntu 20)
 ```bash
