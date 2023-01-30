@@ -17,12 +17,16 @@
 
 # Build from source steps (Jetson TX2 Ubuntu 20)
 ```bash
+# Clone code from Leigh's fork 
+git clone https://github.com/leighleighleigh/librealsense
+
+# Apply kernel patches (this requires a fair bit of storage space on the Jetson)
+# (This can be completed in a chroot environment too, such as during an off-jetson system image build)
+./scripts/patch-realsense-ubuntu-L4T.sh
+
 # Get dependencies
 sudo apt-get install git libssl-dev libusb-1.0-0-dev pkg-config libgtk-3-dev
 sudo apt-get install libglfw3-dev libgl1-mesa-dev libglu1-mesa-dev 
-
-# Clone realsense2 source code
-git clone https://github.com/IntelRealSense/librealsense
 
 # Setup UDEV rules
 sudo cp config/99-realsense-libusb.rules /etc/udev/rules.d/
