@@ -7,13 +7,8 @@
  - [Librealsense Nuclino page](https://app.nuclino.com/Nova-Rover-Team/Software/Librealsense-98c03de8-e4ba-47c4-83f0-a00614fa84b8)
 
 # Options
- - Build librealsense2 in a way that avoids the required kernel patches. This boils down to using `-DFORCE_RSUSB_BACKEND=true -DBUILD_WITH_CUDA=true`
+ - Build librealsense2 in a way that avoids the required kernel patches. This boils down to using `-DFORCE_RSUSB_BACKEND=true -DBUILD_WITH_CUDA=true`. **This doesn't seem to work.**
  - OR [Apply these patches](https://github.com/IntelRealSense/librealsense/blob/master/scripts/patch-realsense-ubuntu-L4T.sh) when compiling the tegra kernel
-
-# Other things that look interesting 
- - https://github.com/IntelRealSense/librealsense/pull/9162
- - https://github.com/IntelRealSense/librealsense/pull/4355
- - https://github.com/IntelRealSense/librealsense/pull/10489
 
 # Build from source steps (Jetson TX2 Ubuntu 20)
 ```bash
