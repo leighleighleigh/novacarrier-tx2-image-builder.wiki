@@ -20,6 +20,8 @@
 # Clone code from Leigh's fork 
 git clone https://github.com/leighleighleigh/librealsense
 
+cd librealsense 
+
 # Apply kernel patches (this requires a fair bit of storage space on the Jetson)
 # (This can be completed in a chroot environment too, such as during an off-jetson system image build)
 ./scripts/patch-realsense-ubuntu-L4T.sh
