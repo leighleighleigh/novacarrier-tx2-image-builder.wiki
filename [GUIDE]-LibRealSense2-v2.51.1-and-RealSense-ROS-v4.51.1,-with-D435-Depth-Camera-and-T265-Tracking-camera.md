@@ -16,7 +16,9 @@ Due to some bugs with the `uvcvideo` driver included in the `4.9.253-tegra` kern
 These steps should ideally be performed on the Jetson TX2 itself - although it can also be done in a `chroot` environment on another machine, if needed. <br>
 See [this wiki page](https://github.com/leighleighleigh/novacarrier-tx2-image-builder/wiki/%5BTIPS%5D-Use-%60chroot%60-to-modify-the-system-image) for some examples on using `chroot`.
 
-To save time, a pre-built patched versions of the `uvcvideo` and `videobuf2` modules can be found in [this librealsense fork](https://github.com/leighleighleigh/librealsense/releases/tag/v0.0.2). You can use the `apply_librealsense_kernel_patches.sh` script from this repo to apply these pre-built modules automatically. Optionally, the latest kernel Image and DTB file can be replaced too.
+> **A NOTE ON LIBREALSENSE KERNEL PATCHES** <br>
+> To save time, **pre-built patched versions of the `uvcvideo` and `videobuf2` modules** can be found in [this librealsense fork](https://github.com/leighleighleigh/librealsense/releases/tag/v0.0.2). <br> 
+> **You can use the `apply_librealsense_kernel_patches.sh` script from this repo** to apply these pre-built modules automatically.<br> Optionally, the latest kernel Image and DTB file can be replaced too.
 
 ```bash
 # Apply pre-compiled kernel patches (this only works on the Nova JetPack build, v32.6.1, 4.9.253-tegra kernel)
@@ -29,6 +31,8 @@ cd novacarrier-tx2-image-builder/jetson_scripts
 
 # Done! Hopefully a message regarding 'module insertion success' was printed.
 ```
+
+The librealsense compilation process can then continue as normal.
 
 ```bash
 # (SSH into Jetson first)
