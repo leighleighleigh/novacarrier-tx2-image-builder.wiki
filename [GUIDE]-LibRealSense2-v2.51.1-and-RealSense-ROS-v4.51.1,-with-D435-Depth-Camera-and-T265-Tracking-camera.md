@@ -9,13 +9,26 @@ Due to some bugs with the `uvcvideo` driver included in the `4.9.253-tegra` kern
  - https://github.com/IntelRealSense/librealsense/issues/4971
 
 ### Resolution pathways
- - Build librealsense2 in a way that avoids the required kernel patches. This boils down to using `-DFORCE_RSUSB_BACKEND=true -DBUILD_WITH_CUDA=true`, which attempts to avoid using the `uvcvideo` driver completely. **We've tried this, and it doesn't seem to work.**
+ - Build librealsense2 in a way that avoids the required kernel patches. This boils down to using `-DFORCE_RSUSB_BACKEND=true -DBUILD_WITH_CUDA=true`, which attempts to use the userspace drivers. **We've tried this, and it doesn't seem to work.**
  - ... OR [Apply these kernel module patches](https://github.com/leighleighleigh/librealsense/blob/master/scripts/patch-realsense-ubuntu-L4T.sh) to fix the `uvcvideo` bugs, then compile `librealsense` from source.
- - **[!!! ALTERNATIVELY APPLY THE PRE-PATCHED KERNEL MODULES FROM HERE !!!](https://github.com/leighleighleigh/librealsense/releases/tag/v0.0.1)**
 
 # Build from source steps (Jetson TX2 Ubuntu 20)
 These steps should ideally be performed on the Jetson TX2 itself - although it can also be done in a `chroot` environment on another machine, if needed. <br>
 See [this wiki page](https://github.com/leighleighleigh/novacarrier-tx2-image-builder/wiki/%5BTIPS%5D-Use-%60chroot%60-to-modify-the-system-image) for some examples on using `chroot`.
+
+To save time, a pre-built patched versions of the `uvcvideo` and `videobuf2` modules can be found in [this librealsense fork](https://github.com/leighleighleigh/librealsense/releases/tag/v0.0.2). You can use the `apply_librealsense_kernel_patches.sh` script from this repo to apply these pre-built modules automatically. Optionally, the latest kernel Image and DTB file can be replaced too.
+
+```bash
+# Apply pre-compiled kernel patches (this only works on the Nova JetPack build, v32.6.1, 4.9.253-tegra kernel)
+git clone https://github.com/leighleighleigh/novacarrier-tx2-image-builder
+cd novacarrier-tx2-image-builder/jetson_scripts
+
+# Default options will NOT replace kernel and device tree files, try that first. 
+# If that doesn't work after a reboot, run the script and answer 'y' to replace the kernel and DTB files.
+./apply_librealsense_kernel_patches.sh
+
+# Done! Hopefully a message regarding 'module insertion success' was printed.
+```
 
 ```bash
 # (SSH into Jetson first)
@@ -25,10 +38,10 @@ git clone https://github.com/leighleighleigh/librealsense
 
 cd librealsense 
 
-# Apply kernel patches (this requires a fair bit of storage space on the Jetson)
+# Apply from-source kernel patches (this requires a fair bit of storage space on the Jetson)
+# NOT NEEDED IF YOU PATCHED USING NOVACARRIER REPO PATCH SCRIPT
 # (This can be completed in a chroot environment too, such as during an off-jetson system image build)
-# NOTE YOU CAN DOWNLOAD PRE-BUILT ONES AS LINKED ABOVE
-./scripts/patch-realsense-ubuntu-L4T.sh
+# ./scripts/patch-realsense-ubuntu-L4T.sh
 
 # Get dependencies
 sudo apt-get install git libssl-dev libusb-1.0-0-dev pkg-config libgtk-3-dev
