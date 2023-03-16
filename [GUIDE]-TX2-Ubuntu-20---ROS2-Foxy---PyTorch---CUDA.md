@@ -212,7 +212,12 @@ python3 -m pip install ~/pytorch/dist/torch-1.10.0-cp38-cp38-linux_aarch64.whl
 python3 -m pip install numpy
 
 # OPTIONAL install torchvision package
-python3 -m pip install torchvision==0.11.1
+# (The pre-built one here in the repo should help solve weird pytorch/torchvision version errors you may encounter)
+# (Regardless, version 0.11.1 is needed for our torch version of 1.10.0)
+#python3 -m pip install torchvision==0.11.1
+wget https://github.com/leighleighleigh/novacarrier-tx2-image-builder/releases/download/u20-beta/torchvision-0.11.0a0+fa347eb-cp38-cp38-linux_aarch64.whl
+python3 -m pip install torchvision-0.11.0a0+fa347eb-cp38-cp38-linux_aarch64.whl
+
 
 # Now you can move onto...
 ```
