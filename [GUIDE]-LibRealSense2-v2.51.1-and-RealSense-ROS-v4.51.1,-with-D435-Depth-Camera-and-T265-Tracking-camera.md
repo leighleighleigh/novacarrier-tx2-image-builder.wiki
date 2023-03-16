@@ -78,9 +78,9 @@ sudo make install
 
 ```
 
-Other random fix notes for pyrealsense2
+You can make a wheel for pyrealsense2 after running the above compilation, like so
 ```
-git clone https://github.com/IntelRealSense/librealsense
+#git clone https://github.com/IntelRealSense/librealsense
 cd pyrealsense2/wrappers/python
 python3 find_librs_version.py /home/nvidia/librealsense/ ./pyrealsense2/
 cp /usr/lib/python3/dist-packages/pyrealsense2/* ./pyrealsense2/
