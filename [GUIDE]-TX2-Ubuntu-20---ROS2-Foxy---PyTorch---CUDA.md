@@ -125,7 +125,10 @@ pip3 install -U pip
 # Install torch v1.10.0
 wget -O torch-1.10.0-cp38-cp38-linux_aarch64.whl https://github.com/leighleighleigh/novacarrier-tx2-image-builder/releases/download/u20-beta/torch-1.10.0-cp38-cp38-linux_aarch64.whl
 python3 -m pip install torch-1.10.0-cp38-cp38-linux_aarch64.whl
-python3 -m pip install torchvision==0.11.1
+
+#python3 -m pip install torchvision==0.11.1
+wget https://github.com/leighleighleigh/novacarrier-tx2-image-builder/releases/download/u20-beta/torchvision-0.11.0a0+fa347eb-cp38-cp38-linux_aarch64.whl
+python3 -m pip install torchvision-0.11.0a0+fa347eb-cp38-cp38-linux_aarch64.whl
 ```
 
 ### Build PyTorch from source
